@@ -41,8 +41,8 @@ namespace mahjong
             Image imgControl = new Image()
             {
                 Source = bitmap,
-                Width = 70,
-                Height = 90,
+                Width = 65,
+                Height = 85,
                 Tag = tessera
             };
 
@@ -75,17 +75,22 @@ namespace mahjong
             {
                 primaTesseraSelezionata = tesseraCliccata; //prima tessera sara la prima tessera cliccata
                 primaTesseraSelezionata.isSelezionata = true;
-                primaTesseraSelezionata.ImageUI.Opacity = 0.5;
+                primaTesseraSelezionata.ImageUI.Opacity = 0.9;
 
             }
             else //ALTRIMENTI
             {
                 if (tesseraCliccata == primaTesseraSelezionata) //se la prima tessera è stata selezionata e la seconda (tesseraCliccata) è uguale in tutto e pertutto allora sono la stessa tessera, la deseleziono
                 {
+                    primaTesseraSelezionata.ImageUI.Opacity = 1;
+                    tesseraCliccata.ImageUI.Opacity = 1;
+
                     primaTesseraSelezionata.isSelezionata = false;
                     primaTesseraSelezionata = null;
                     tesseraCliccata.isSelezionata = false;
                     tesseraCliccata = null;
+                  
+
                 }
                 else //ALTRIMENTI se non sono uguali in tutto e per tutto
                 {
@@ -100,6 +105,7 @@ namespace mahjong
                     }
                     else //se i tipi non sono uguali allora le deselezioni
                     {
+                        primaTesseraSelezionata.ImageUI.Opacity = 1;
                         primaTesseraSelezionata.isSelezionata = false;
                         primaTesseraSelezionata = null;
                         tesseraCliccata.isSelezionata = false;
@@ -157,55 +163,77 @@ namespace mahjong
 
         private void CreaLivelloDiTest()
         {
+            string[] tipi =
+{
+    "tessere/1.png",
+    "tessere/2.png",
+    "tessere/3.png",
+    "tessere/4.png",
+    "tessere/5.png",
+    "tessere/6.png",
+    "tessere/7.png"
+};
 
-            creaTessera(1f, 1f, 0, "tessere/1.png");
-            creaTessera(1f, 2f, 0, "tessere/1.png");
-            creaTessera(2f, 1f, 0, "tessere/1.png");
-            creaTessera(2f, 2f, 0, "tessere/1.png");
-            creaTessera(3f, 2f, 0, "tessere/1.png");
-            creaTessera(2f, 3f, 0, "tessere/1.png");
+            int indice = 0;
 
-            creaTessera(7.5f, 3.5f, 0, "tessere/5.png");
-            creaTessera(3.5f, 6.5f, 0, "tessere/5.png");
-            creaTessera(5.5f, 4.5f, 0, "tessere/5.png");
-            creaTessera(3.5f, 3.5f, 0, "tessere/5.png");
+            // LIVELLO 0
+            for (int y = 0; y < 7; y++)
+            {
+                for (int x = 0; x < 13; x++)
+                {
+                    creaTessera(
+                        x + 4,
+                        y + 5,
+                        0,
+                        tipi[indice++ % tipi.Length]);
+                }
+            }
 
-            creaTessera(5.5f, 6.5f, 0, "tessere/4.png");
-            creaTessera(2.5f, 3.5f, 2, "tessere/4.png");
-            creaTessera(3.5f, 6.5f, 2, "tessere/4.png");
-            creaTessera(1.5f, 3.5f, 0, "tessere/4.png");
+            // LIVELLO 1
+            for (int y = 0; y < 5; y++)
+            {
+                for (int x = 0; x < 11; x++)
+                {
+                    creaTessera(
+                        x + 5.5f,
+                        y + 6.5f,
+                        1,
+                        tipi[indice++ % tipi.Length]);
+                }
+            }
 
-            creaTessera(4.5f, 7.5f, 1, "tessere/6.png");
-            creaTessera(1.5f, 5.5f, 1, "tessere/6.png");
+            // LIVELLO 2
+            for (int y = 0; y < 3; y++)
+            {
+                for (int x = 0; x < 9; x++)
+                {
+                    creaTessera(
+                        x + 6.5f,
+                        y + 7.5f,
+                        2,
+                        tipi[indice++ % tipi.Length]);
+                }
+            }
 
+            // LIVELLO 3
+            for (int y = 0; y < 2; y++)
+            {
+                for (int x = 0; x < 5; x++)
+                {
+                    creaTessera(
+                        x + 8.5f,
+                        y + 8.5f,
+                        3,
+                        tipi[indice++ % tipi.Length]);
+                }
+            }
 
-            creaTessera(3.5f, 5.5f, 0, "tessere/7.png");
-            creaTessera(1.5f, 15.5f, 0, "tessere/7.png");
-            creaTessera(8.5f, 5.5f, 2, "tessere/7.png");
-            creaTessera(1.5f, 15.5f, 1, "tessere/7.png");
-            creaTessera(3.5f, 3.5f, 1, "tessere/7.png");
-            creaTessera(5.5f, 10.5f, 2, "tessere/7.png");
-            creaTessera(3.5f, 2.5f, 0, "tessere/7.png");
-            creaTessera(1.5f,4.5f, 0, "tessere/7.png");
-
-            creaTessera(1.5f, 1.5f, 1, "tessere/3.png");
-            creaTessera(2.5f, 1.5f, 1, "tessere/3.png");
-            creaTessera(1.5f, 2.5f, 1, "tessere/3.png");
-            creaTessera(2.5f, 2.5f, 1, "tessere/3.png");
-            creaTessera(3.5f, 2.5f, 1, "tessere/3.png");
-            creaTessera(2.5f, 3.5f, 1, "tessere/3.png");
-
-
-
-
-            creaTessera(1f+1, 1f+1, 2, "tessere/1.png");
-            creaTessera(1f+1, 2f+1, 2, "tessere/1.png");
-            creaTessera(2f+1, 1f+1, 2, "tessere/1.png");
-            creaTessera(2f+1, 2f+1, 2, "tessere/1.png");
-
-
-
-
+            // CIMA
+            creaTessera(
+                10.5f,
+                9.5f,
+                4,
+                tipi[indice++ % tipi.Length]);
         }
         public class MahjongTile
         {
