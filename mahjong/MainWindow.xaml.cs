@@ -42,7 +42,7 @@ namespace mahjong
             {
                 Source = bitmap,
                 Width = 65,
-                Height = 85,
+                Height = 90,
                 Tag = tessera
             };
 
@@ -171,7 +171,10 @@ namespace mahjong
     "tessere/4.png",
     "tessere/5.png",
     "tessere/6.png",
-    "tessere/7.png"
+    "tessere/7.png",
+    "tessere/8.png",
+    "tessere/9.png",
+    "tessere/10.png"
 };
 
             int indice = 0;

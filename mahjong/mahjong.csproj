@@ -116,5 +116,14 @@
   <ItemGroup>
     <Resource Include="tessere\7.png" />
   </ItemGroup>
+  <ItemGroup>
+    <Resource Include="tessere\8.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="tessere\9.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="tessere\10.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
