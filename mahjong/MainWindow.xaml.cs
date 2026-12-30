@@ -1,33 +1,21 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.Remoting.Channels;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace mahjong
 {
     public partial class MainWindow : Window
     {
+        private const float TolleranzaPosizione = 0.01f;
         private MahjongTile primaTesseraSelezionata = null;
 
         public MainWindow()
         {
             InitializeComponent();
-            RestartButton.Click += RestartButton_Click;
 
             CreaLivelloDiTest();
-
         }
 
         public void creaTessera(float x, float y, int z, String immagine) //creazione di una tessera nella grafica
@@ -128,112 +116,127 @@ namespace mahjong
 
             for (int i = 0; i < TavoloDiGioco.Children.Count; i++)
             {
-                Image I = (Image)TavoloDiGioco.Children[i];
-                MahjongTile altraTessera = (MahjongTile)I.Tag;
+                Image img = (Image)TavoloDiGioco.Children[i];
+                MahjongTile altraTessera = (MahjongTile)img.Tag;
 
-                if (t != altraTessera)
+                if (altraTessera != t)
                 {
-                    if (t.getZ() == altraTessera.getZ() && t.getY() == altraTessera.getY())
+                    // Una tessera di un livello superiore copre quella corrente
+                    // (anche se il livello immediatamente sopra non e' presente).
+                    if (altraTessera.getZ() > t.getZ()
+                        && Math.Abs(t.getX() - altraTessera.getX()) <= 0.5f + TolleranzaPosizione
+                        && Math.Abs(t.getY() - altraTessera.getY()) <= 0.5f + TolleranzaPosizione)
                     {
+                        return false;
+                    }
 
-                        if (t.getX() + 1 == altraTessera.getX())
-                        {
-                            bloccataDestra = true;
-                        }
-                        if (t.getX() - 1 == altraTessera.getX())
+                    // Stesso livello e stessa riga: controlla se e' libera a destra o a sinistra.
+                    if (altraTessera.getZ() == t.getZ()
+                        && Math.Abs(t.getY() - altraTessera.getY()) <= TolleranzaPosizione)
+                    {
+                        if (Math.Abs((t.getX() - altraTessera.getX()) - 1f) <= TolleranzaPosizione)
                         {
                             bloccataSinistra = true;
                         }
-                    }
-
-                    if (t.getZ() + 1 == altraTessera.getZ() && ((t.getY() == altraTessera.getY() || t.getY() == altraTessera.getY() + 0.5f || t.getY() == altraTessera.getY() - 0.5f) && (t.getX() == altraTessera.getX() || t.getX() == altraTessera.getX() + 0.5f || t.getX() == altraTessera.getX() - 0.5f)))
-                    {
-                        return false;
+                        if (Math.Abs((altraTessera.getX() - t.getX()) - 1f) <= TolleranzaPosizione)
+                        {
+                            bloccataDestra = true;
+                        }
                     }
                 }
             }
 
-            if (bloccataSinistra == true && bloccataDestra == true)
-            {
-                return false;
-            }
-
-            return true;
+            return !(bloccataSinistra && bloccataDestra);
         }
 
         private void CreaLivelloDiTest()
         {
-            string[] tipi =
-{
-    "tessere/1.png",
-    "tessere/2.png",
-    "tessere/3.png",
-    "tessere/4.png",
-    "tessere/5.png",
-    "tessere/6.png",
-    "tessere/7.png"
-};
+            creaTessera(4.5f, 1f, 0, "tessere/1.png");
+            creaTessera(5.5f, 1f, 0, "tessere/5.png");
+            creaTessera(6.5f, 1f, 0, "tessere/4.png");
+            creaTessera(7.5f, 1f, 0, "tessere/3.png");
+            creaTessera(8.5f, 1f, 0, "tessere/4.png");
+            creaTessera(9.5f, 1f, 0, "tessere/4.png");
+            creaTessera(10.5f, 1f, 0, "tessere/5.png");
+            creaTessera(11.5f, 1f, 0, "tessere/1.png");
+            creaTessera(12.5f, 1f, 0, "tessere/3.png");
+            creaTessera(13.5f, 1f, 0, "tessere/1.png");
+            creaTessera(4.5f, 2f, 0, "tessere/3.png");
+            creaTessera(5.5f, 2f, 0, "tessere/6.png");
+            creaTessera(6.5f, 2f, 0, "tessere/5.png");
+            creaTessera(7.5f, 2f, 0, "tessere/1.png");
+            creaTessera(8.5f, 2f, 0, "tessere/5.png");
+            creaTessera(9.5f, 2f, 0, "tessere/2.png");
+            creaTessera(10.5f, 2f, 0, "tessere/6.png");
+            creaTessera(11.5f, 2f, 0, "tessere/2.png");
+            creaTessera(12.5f, 2f, 0, "tessere/7.png");
+            creaTessera(13.5f, 2f, 0, "tessere/6.png");
+            creaTessera(4.5f, 3f, 0, "tessere/4.png");
+            creaTessera(5.5f, 3f, 0, "tessere/7.png");
+            creaTessera(6.5f, 3f, 0, "tessere/7.png");
+            creaTessera(7.5f, 3f, 0, "tessere/1.png");
+            creaTessera(8.5f, 3f, 0, "tessere/4.png");
+            creaTessera(9.5f, 3f, 0, "tessere/1.png");
+            creaTessera(10.5f, 3f, 0, "tessere/6.png");
+            creaTessera(11.5f, 3f, 0, "tessere/6.png");
+            creaTessera(12.5f, 3f, 0, "tessere/5.png");
+            creaTessera(13.5f, 3f, 0, "tessere/3.png");
+            creaTessera(4.5f, 4f, 0, "tessere/7.png");
+            creaTessera(5.5f, 4f, 0, "tessere/6.png");
+            creaTessera(6.5f, 4f, 0, "tessere/2.png");
+            creaTessera(7.5f, 4f, 0, "tessere/7.png");
+            creaTessera(8.5f, 4f, 0, "tessere/1.png");
+            creaTessera(9.5f, 4f, 0, "tessere/7.png");
+            creaTessera(10.5f, 4f, 0, "tessere/2.png");
+            creaTessera(11.5f, 4f, 0, "tessere/5.png");
+            creaTessera(12.5f, 4f, 0, "tessere/3.png");
+            creaTessera(13.5f, 4f, 0, "tessere/4.png");
+            creaTessera(4.5f, 5f, 0, "tessere/3.png");
+            creaTessera(5.5f, 5f, 0, "tessere/7.png");
+            creaTessera(6.5f, 5f, 0, "tessere/1.png");
+            creaTessera(7.5f, 5f, 0, "tessere/7.png");
+            creaTessera(8.5f, 5f, 0, "tessere/1.png");
+            creaTessera(9.5f, 5f, 0, "tessere/2.png");
+            creaTessera(10.5f, 5f, 0, "tessere/7.png");
+            creaTessera(11.5f, 5f, 0, "tessere/3.png");
+            creaTessera(12.5f, 5f, 0, "tessere/5.png");
+            creaTessera(13.5f, 5f, 0, "tessere/7.png");
 
-            int indice = 0;
+            creaTessera(6f, 1.5f, 1, "tessere/2.png");
+            creaTessera(7f, 1.5f, 1, "tessere/4.png");
+            creaTessera(8f, 1.5f, 1, "tessere/7.png");
+            creaTessera(9f, 1.5f, 1, "tessere/2.png");
+            creaTessera(10f, 1.5f, 1, "tessere/7.png");
+            creaTessera(11f, 1.5f, 1, "tessere/2.png");
+            creaTessera(12f, 1.5f, 1, "tessere/1.png");
+            creaTessera(6f, 2.5f, 1, "tessere/3.png");
+            creaTessera(7f, 2.5f, 1, "tessere/3.png");
+            creaTessera(8f, 2.5f, 1, "tessere/2.png");
+            creaTessera(9f, 2.5f, 1, "tessere/4.png");
+            creaTessera(10f, 2.5f, 1, "tessere/5.png");
+            creaTessera(11f, 2.5f, 1, "tessere/5.png");
+            creaTessera(12f, 2.5f, 1, "tessere/1.png");
+            creaTessera(6f, 3.5f, 1, "tessere/6.png");
+            creaTessera(7f, 3.5f, 1, "tessere/4.png");
+            creaTessera(8f, 3.5f, 1, "tessere/2.png");
+            creaTessera(9f, 3.5f, 1, "tessere/3.png");
+            creaTessera(10f, 3.5f, 1, "tessere/2.png");
+            creaTessera(11f, 3.5f, 1, "tessere/6.png");
+            creaTessera(12f, 3.5f, 1, "tessere/4.png");
+            creaTessera(6f, 4.5f, 1, "tessere/2.png");
+            creaTessera(7f, 4.5f, 1, "tessere/6.png");
+            creaTessera(8f, 4.5f, 1, "tessere/3.png");
+            creaTessera(9f, 4.5f, 1, "tessere/4.png");
+            creaTessera(10f, 4.5f, 1, "tessere/6.png");
+            creaTessera(11f, 4.5f, 1, "tessere/4.png");
+            creaTessera(12f, 4.5f, 1, "tessere/5.png");
 
-            // LIVELLO 0
-            for (int y = 0; y < 7; y++)
-            {
-                for (int x = 0; x < 13; x++)
-                {
-                    creaTessera(
-                        x + 4,
-                        y + 5,
-                        0,
-                        tipi[indice++ % tipi.Length]);
-                }
-            }
-
-            // LIVELLO 1
-            for (int y = 0; y < 5; y++)
-            {
-                for (int x = 0; x < 11; x++)
-                {
-                    creaTessera(
-                        x + 5.5f,
-                        y + 6.5f,
-                        1,
-                        tipi[indice++ % tipi.Length]);
-                }
-            }
-
-            // LIVELLO 2
-            for (int y = 0; y < 3; y++)
-            {
-                for (int x = 0; x < 9; x++)
-                {
-                    creaTessera(
-                        x + 6.5f,
-                        y + 7.5f,
-                        2,
-                        tipi[indice++ % tipi.Length]);
-                }
-            }
-
-            // LIVELLO 3
-            for (int y = 0; y < 2; y++)
-            {
-                for (int x = 0; x < 5; x++)
-                {
-                    creaTessera(
-                        x + 8.5f,
-                        y + 8.5f,
-                        3,
-                        tipi[indice++ % tipi.Length]);
-                }
-            }
-
-            // CIMA
-            creaTessera(
-                10.5f,
-                9.5f,
-                4,
-                tipi[indice++ % tipi.Length]);
+            creaTessera(8f, 2.5f, 2, "tessere/6.png");
+            creaTessera(9f, 2.5f, 2, "tessere/6.png");
+            creaTessera(10f, 2.5f, 2, "tessere/3.png");
+            creaTessera(8f, 3.5f, 2, "tessere/1.png");
+            creaTessera(9f, 3.5f, 2, "tessere/5.png");
+            creaTessera(10f, 3.5f, 2, "tessere/5.png");
         }
         public class MahjongTile
         {
